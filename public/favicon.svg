@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#181614"/>
+  <!-- SIM card cut-corner silhouette -->
+  <path d="M16 14H40L48 22V50C48 51.6569 46.6569 53 45 53H19C17.3431 53 16 51.6569 16 50V14Z" fill="#EA580C"/>
+  <!-- Gold metallic eUICC contact pad -->
+  <rect x="22" y="27" width="20" height="16" rx="3" fill="#FDE68A"/>
+  <path d="M22 35H42M28 27V43M36 27V43" stroke="#92400E" stroke-width="1.5" stroke-opacity="0.55"/>
+  <rect x="28" y="31" width="8" height="8" rx="1.5" fill="#F59E0B"/>
+</svg>

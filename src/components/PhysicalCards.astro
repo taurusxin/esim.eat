@@ -1,0 +1,157 @@
+---
+import { ArrowUpRight, Cpu, Layers, Smartphone, Zap } from 'lucide-astro';
+import { PHYSICAL_CARDS } from '../data/cards';
+import CouponPill from './CouponPill.astro';
+
+const brandStyles: Record<string, { iconBg: string; pill: string; dot: string }> = {
+  estk: {
+    iconBg: 'bg-[#181614] text-white dark:bg-[#2B2927]',
+    pill: 'bg-[#181614]/8 text-[#181614] dark:bg-white/10 dark:text-[#E7E3DD]',
+    dot: 'bg-[#181614] dark:bg-white',
+  },
+  nine: {
+    iconBg: 'bg-[#2563EB]/12 text-[#1D4ED8] dark:bg-[#3B82F6]/16 dark:text-[#60A5FA]',
+    pill: 'bg-[#2563EB]/10 text-[#1D4ED8] dark:bg-[#3B82F6]/15 dark:text-[#93C5FD]',
+    dot: 'bg-[#2563EB]',
+  },
+  xe: {
+    iconBg: 'bg-[#EA580C]/12 text-[#EA580C] dark:bg-[#F97316]/16 dark:text-[#FB923C]',
+    pill: 'bg-[#EA580C]/10 text-[#C2410C] dark:bg-[#F97316]/15 dark:text-[#FDBA74]',
+    dot: 'bg-[#EA580C]',
+  },
+};
+---
+
+<section id="cards" class="py-18 sm:py-24">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6">
+    <!-- Section Heading -->
+    <div class="max-w-3xl">
+      <span class="eyebrow">
+        <Cpu class="h-3.5 w-3.5" />
+        <span>eUICC Hardware</span>
+      </span>
+      <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--ink-primary)] sm:text-4xl">
+        eSIM 实体卡：给不支持 eSIM 的手机装上 eSIM
+      </h2>
+      <p class="mt-3.5 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+        eSIM 实体卡是一张可反复写入 eSIM 配置文件的 eUICC 芯片卡：外形是普通 SIM 卡，内部是 eSIM
+        芯片。插入不支持 eSIM 的手机（或国行等 eSIM 被禁用的机型），就能像原生 eSIM 手机一样下载、切换多个运营商
+        Profile。
+      </p>
+    </div>
+
+    <!-- 3 Physical Cards Grid -->
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      {
+        PHYSICAL_CARDS.map((card) => {
+          const style = brandStyles[card.id];
+          return (
+            <article
+              id={`card-${card.id}`}
+              data-card-id={card.id}
+              class="hw-card hw-card-hover flex flex-col rounded-2xl p-6"
+            >
+              <!-- Card Header -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <div class:list={['flex h-12 w-12 shrink-0 items-center justify-center rounded-xl', style.iconBg]}>
+                    {card.id === 'estk' && <Zap class="h-5 w-5" stroke-width={2} />}
+                    {card.id === 'nine' && <Layers class="h-5 w-5" stroke-width={2} />}
+                    {card.id === 'xe' && <Smartphone class="h-5 w-5" stroke-width={2} />}
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-extrabold tracking-tight text-[var(--ink-primary)]">{card.name}</h3>
+                    <p class="text-xs font-medium text-[var(--ink-muted)]">{card.subtitle}</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Positioning Badge + Feature Chips -->
+              <div class="mt-4 flex flex-wrap items-center gap-1.5">
+                <span
+                  class:list={[
+                    'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold',
+                    style.pill,
+                  ]}
+                >
+                  <span class:list={['h-1.5 w-1.5 rounded-full', style.dot]} />
+                  {card.badge}
+                </span>
+                {card.highlights.map((hl) => (
+                  <span class="rounded-full border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
+                    {hl}
+                  </span>
+                ))}
+              </div>
+
+              <!-- Description -->
+              <p class="mt-4 flex-1 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">{card.description}</p>
+
+              <!-- Model Capacity Segmented Tray -->
+              <div class="mt-5 rounded-xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] p-3">
+                <div
+                  class:list={[
+                    'grid gap-2 text-center',
+                    card.models.length === 4 ? 'grid-cols-2' : 'grid-cols-3',
+                  ]}
+                >
+                  {card.models.map((m) => (
+                    <div
+                      class:list={[
+                        'rounded-lg bg-[var(--surface-card)] px-2 py-2 shadow-2xs ring-1',
+                        m.isNew ? 'ring-[var(--accent-border)]' : 'ring-[var(--line-subtle)]',
+                      ]}
+                    >
+                      <div class="flex items-center justify-center gap-1 font-mono text-xs font-bold text-[var(--accent)]">
+                        <span>{m.name}</span>
+                        {m.isNew && (
+                          <span class="rounded bg-[var(--accent)] px-1 py-px font-mono text-[8.5px] leading-none font-bold tracking-wide text-white uppercase">
+                            NEW
+                          </span>
+                        )}
+                      </div>
+                      <div class="mt-0.5 font-mono text-[11px] font-medium text-[var(--ink-primary)] tnum">
+                        {m.metric}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div class="mt-1.5 flex items-center justify-between px-1 font-mono text-[10px] tracking-wider text-[var(--ink-muted)] uppercase">
+                  <span>型号矩阵</span>
+                  <span>{card.modelRowLabel}</span>
+                </div>
+              </div>
+
+              <!-- Key Specs -->
+              <dl class="mt-4 divide-y divide-[var(--line-subtle)] text-[13px]">
+                {card.specs.map((spec) => (
+                  <div class="flex items-baseline justify-between gap-3 py-2.5">
+                    <dt class="shrink-0 text-[var(--ink-muted)]">{spec.label}</dt>
+                    <dd class="text-right font-medium text-[var(--ink-primary)] tnum">{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <!-- Coupon + Official Link -->
+              <div class="mt-4 space-y-2.5 pt-1">
+                <CouponPill code={card.couponCode} label={card.couponLabel} />
+                <a
+                  href={card.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#181614] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#EA580C] dark:bg-[#2A2623] dark:text-[#F5F2EE] dark:hover:bg-[#EA580C]"
+                >
+                  <span>前往 {card.name} 官网</span>
+                  <ArrowUpRight class="h-4 w-4" />
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Slot for Interactive Card Finder & Comparison Matrix -->
+    <slot />
+  </div>
+</section>

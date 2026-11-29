@@ -1,0 +1,51 @@
+---
+import { Copy, Check, Ticket } from 'lucide-astro';
+
+interface Props {
+  code: string;
+  label?: string;
+  compact?: boolean;
+}
+
+const { code, label = '9 折优惠码', compact = false } = Astro.props;
+---
+
+{
+  compact ? (
+    <button
+      type="button"
+      data-copy-code={code}
+      title={`点击复制优惠码 ${code}`}
+      class="copy-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--teal-border)] bg-[var(--teal-soft)] px-2.5 py-1 font-mono text-xs font-semibold tracking-wider text-[var(--teal)] transition-colors hover:border-[var(--teal)]"
+    >
+      <span>{code}</span>
+      <span class="copy-icon-default inline-flex items-center">
+        <Copy class="h-3 w-3" />
+      </span>
+      <span class="copy-icon-done inline-flex items-center">
+        <Check class="h-3 w-3" />
+      </span>
+    </button>
+  ) : (
+    <button
+      type="button"
+      data-copy-code={code}
+      title={`点击复制优惠码 ${code}`}
+      class="copy-btn group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--teal-border)] bg-[var(--teal-soft)] px-3.5 py-2.5 text-left transition-all hover:border-[var(--teal)]"
+    >
+      <span class="inline-flex items-center gap-2 text-xs font-medium text-[var(--ink-secondary)]">
+        <Ticket class="h-3.5 w-3.5 text-[var(--teal)]" />
+        <span>{label}</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-[0.12em] text-[var(--teal)]">
+        <span>{code}</span>
+        <span class="copy-icon-default inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--surface-card)]/80 text-[var(--teal)] transition-transform group-hover:scale-105">
+          <Copy class="h-3 w-3" />
+        </span>
+        <span class="copy-icon-done inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--teal)] text-white">
+          <Check class="h-3 w-3" />
+        </span>
+      </span>
+    </button>
+  )
+}

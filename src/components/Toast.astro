@@ -1,0 +1,67 @@
+---
+import { Check } from 'lucide-astro';
+---
+
+<div
+  id="toast"
+  role="status"
+  aria-live="polite"
+  class="pointer-events-none fixed bottom-7 left-1/2 z-50 flex -translate-x-1/2 translate-y-4 items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[#181614] px-4 py-2.5 text-sm font-semibold text-[#F8F7F4] opacity-0 shadow-xl transition-all duration-200 dark:bg-[#F5F2EE] dark:text-[#181614]"
+>
+  <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#0F766E] text-white dark:bg-[#0D9488]">
+    <Check class="h-3.5 w-3.5" stroke-width={2.6} />
+  </span>
+  <span id="toast-msg">已复制</span>
+</div>
+
+<script>
+  const toastEl = document.getElementById('toast');
+  const toastMsg = document.getElementById('toast-msg');
+  let toastTimer: number | undefined;
+
+  function showToast(msg: string) {
+    if (!toastEl || !toastMsg) return;
+    toastMsg.textContent = msg;
+    toastEl.classList.remove('opacity-0', 'translate-y-4');
+    toastEl.classList.add('opacity-100', 'translate-y-0');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toastEl.classList.add('opacity-0', 'translate-y-4');
+      toastEl.classList.remove('opacity-100', 'translate-y-0');
+    }, 1800);
+  }
+
+  async function copyCode(code: string, trigger?: HTMLElement) {
+    try {
+      await navigator.clipboard.writeText(code);
+      showToast(`已复制 9 折优惠码 ${code}`);
+    } catch {
+      // Fallback for restricted clipboard contexts
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`已复制 9 折优惠码 ${code}`);
+      } catch {
+        showToast(`优惠码：${code}`);
+      }
+      document.body.removeChild(ta);
+    }
+
+    if (trigger) {
+      trigger.setAttribute('data-copied', 'true');
+      window.setTimeout(() => trigger.removeAttribute('data-copied'), 1600);
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-copy-code]');
+    if (!target) return;
+    const code = target.dataset.copyCode;
+    if (code) copyCode(code, target);
+  });
+</script>

@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --surface-page: #F8F7F4;
+  --surface-subtle: #F1EFEA;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-nav: rgba(248, 247, 244, 0.82);
+
+  --ink-primary: #181614;
+  --ink-secondary: #524D47;
+  --ink-muted: #78716C;
+
+  --line-subtle: rgba(24, 22, 20, 0.08);
+  --line-strong: rgba(24, 22, 20, 0.15);
+  --dot-color: rgba(24, 22, 20, 0.08);
+
+  --accent: #EA580C;
+  --accent-hover: #C2410C;
+  --accent-soft: rgba(234, 88, 12, 0.09);
+  --accent-border: rgba(234, 88, 12, 0.24);
+
+  --teal: #0F766E;
+  --teal-soft: rgba(15, 118, 110, 0.09);
+  --teal-border: rgba(15, 118, 110, 0.24);
+
+  --shadow-card: 0 1px 2px rgba(24, 22, 20, 0.04), 0 10px 26px -12px rgba(24, 22, 20, 0.07);
+  --shadow-hover: 0 4px 12px rgba(24, 22, 20, 0.06), 0 18px 40px -14px rgba(24, 22, 20, 0.12);
+
+  color-scheme: light;
+}
+
+:root.dark {
+  --surface-page: #0D0C0B;
+  --surface-subtle: #141210;
+  --surface-card: #1A1816;
+  --surface-elevated: #221F1C;
+  --surface-nav: rgba(13, 12, 11, 0.82);
+
+  --ink-primary: #F5F2EE;
+  --ink-secondary: #BCB5AC;
+  --ink-muted: #8E877F;
+
+  --line-subtle: rgba(255, 250, 245, 0.08);
+  --line-strong: rgba(255, 250, 245, 0.16);
+  --dot-color: rgba(255, 250, 245, 0.07);
+
+  --accent: #F97316;
+  --accent-hover: #FB923C;
+  --accent-soft: rgba(249, 115, 22, 0.13);
+  --accent-border: rgba(249, 115, 22, 0.30);
+
+  --teal: #2DD4BF;
+  --teal-soft: rgba(45, 212, 191, 0.11);
+  --teal-border: rgba(45, 212, 191, 0.28);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+  --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.48), 0 22px 46px -14px rgba(0, 0, 0, 0.72);
+
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Precision engineering dot matrix for hero backdrop */
+.hero-dot-grid {
+  background-image: radial-gradient(var(--dot-color) 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+}
+
+/* Industrial hardware surface card */
+.hw-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  box-shadow: var(--shadow-card);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.hw-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Active recommended highlight state (triggered by Finder or Hero click) */
+.hw-card.is-highlighted {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-hover);
+}
+
+.hw-card.is-dimmed {
+  opacity: 0.52;
+}
+
+/* Section eyebrow */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 9999px;
+  padding: 0.28rem 0.8rem;
+}
+
+/* Smooth modern accordion using CSS Grid */
+.faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-card[data-open="true"] .faq-content {
+  grid-template-rows: 1fr;
+}
+
+.faq-inner {
+  overflow: hidden;
+}
+
+.faq-icon {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-card[data-open="true"] .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* Subtle horizontal scrollbar for comparison tables */
+.clean-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.clean-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.clean-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--line-strong);
+  border-radius: 9999px;
+}
+
+/* Tabular numbers helper */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Copy pill micro-feedback */
+.copy-btn[data-copied="true"] .copy-icon-default {
+  display: none;
+}
+
+.copy-btn[data-copied="true"] .copy-icon-done {
+  display: inline-flex;
+}
+
+.copy-btn:not([data-copied="true"]) .copy-icon-done {
+  display: none;
+}

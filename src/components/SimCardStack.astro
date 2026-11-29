@@ -1,0 +1,201 @@
+---
+import { PHYSICAL_CARDS } from '../data/cards';
+
+const cardSkins: Record<string, { bg: string; border: string; badge: string; serial: string }> = {
+  estk: {
+    bg: 'bg-gradient-to-br from-[#2B2927] via-[#191716] to-[#11100F]',
+    border: 'border-white/15',
+    badge: 'bg-white/12 text-white/90',
+    serial: 'SGP.22 · EUICC-01',
+  },
+  nine: {
+    bg: 'bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#172554]',
+    border: 'border-blue-300/25',
+    badge: 'bg-white/15 text-blue-50',
+    serial: 'KIGEN · EUICC-02',
+  },
+  xe: {
+    bg: 'bg-gradient-to-br from-[#F97316] via-[#EA580C] to-[#9A3412]',
+    border: 'border-orange-200/30',
+    badge: 'bg-white/18 text-orange-50',
+    serial: 'GSMA · EUICC-03',
+  },
+};
+---
+
+<div class="relative mx-auto w-full max-w-[380px] select-none" aria-label="三款主流 eSIM 实体卡示意">
+  <!-- Ambient warm halo behind hardware cards -->
+  <div
+    class="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#EA580C]/14 blur-3xl dark:bg-[#F97316]/16"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="sim-stack group relative mx-auto h-[386px] sm:h-[422px]">
+    {
+      PHYSICAL_CARDS.map((card, idx) => {
+        const skin = cardSkins[card.id];
+        return (
+          <button
+            type="button"
+            data-jump-card={card.id}
+            title={`查看 ${card.name} 详情`}
+            class:list={[
+              'sim-hw-card absolute left-1/2 flex h-[186px] w-[300px] cursor-pointer flex-col justify-between overflow-hidden rounded-[20px] border p-5 text-left text-white shadow-2xl sm:h-[202px] sm:w-[336px] sm:p-6',
+              skin.bg,
+              skin.border,
+              idx === 0 && 'sim-slot-1 z-30',
+              idx === 1 && 'sim-slot-2 z-20',
+              idx === 2 && 'sim-slot-3 z-10',
+            ]}
+          >
+            <!-- Subtle specular diagonal light reflection -->
+            <div
+              class="pointer-events-none absolute inset-0 bg-[radial-gradient(380px_180px_at_82%_-18%,rgba(255,255,255,0.28),transparent_62%)]"
+              aria-hidden="true"
+            />
+            <!-- Precision SIM cut-corner notch decoration -->
+            <div
+              class="pointer-events-none absolute -top-px -right-px h-7 w-7 border-b border-l border-white/15 bg-black/20"
+              style="clip-path: polygon(0 0, 100% 0, 100% 100%);"
+              aria-hidden="true"
+            />
+
+            <!-- Top Row: Metallic ISO-7816 SIM Contact Pad + Chip Tag -->
+            <div class="relative flex items-center justify-between gap-2">
+              <div class="flex min-w-0 items-center gap-2.5">
+                <svg
+                  viewBox="0 0 46 34"
+                  class="h-[28px] w-[38px] shrink-0 drop-shadow-sm sm:h-[32px] sm:w-[44px]"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id={`chip-gold-${card.id}`} x1="0" y1="0" x2="46" y2="34" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FEF3C7" />
+                      <stop offset="48%" stop-color="#F59E0B" />
+                      <stop offset="100%" stop-color="#D97706" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="46" height="34" rx="6" fill={`url(#chip-gold-${card.id})`} />
+                  <rect x="0.75" y="0.75" width="44.5" height="32.5" rx="5.25" stroke="white" stroke-opacity="0.35" />
+                  <path
+                    d="M15 0.5V33.5M31 0.5V33.5M0.5 11.5H15M31 11.5H45.5M0.5 22.5H15M31 22.5H45.5"
+                    stroke="#78350F"
+                    stroke-opacity="0.48"
+                    stroke-width="1.25"
+                  />
+                  <rect x="15" y="9" width="16" height="16" rx="2.5" stroke="#78350F" stroke-opacity="0.48" stroke-width="1.25" />
+                </svg>
+                <span class="truncate font-mono text-[9px] font-medium tracking-[0.1em] text-white/55 uppercase whitespace-nowrap sm:text-[9.5px] sm:tracking-[0.14em]">
+                  {skin.serial}
+                </span>
+              </div>
+
+              <span
+                class:list={[
+                  'shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 font-mono text-[9.5px] font-semibold tracking-wider backdrop-blur-xs sm:text-[10px]',
+                  skin.badge,
+                ]}
+              >
+                {card.heroChipLabel}
+              </span>
+            </div>
+
+            <!-- Bottom Row: Model Name & Key Specs -->
+            <div class="relative mt-auto">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-xl font-extrabold tracking-tight text-white sm:text-[22px]">{card.heroModel}</h3>
+                <span class="font-mono text-[11px] font-medium text-white/75 tnum">{card.priceRange}</span>
+              </div>
+              <p class="mt-1.5 font-mono text-[11.5px] leading-relaxed text-white/80 sm:text-xs">
+                {card.heroLine1}
+                <br />
+                {card.heroLine2}
+              </p>
+            </div>
+          </button>
+        );
+      })
+    }
+  </div>
+
+  <p class="mt-1 text-center font-mono text-[11px] tracking-wide text-[var(--ink-muted)]">
+    悬停展开卡片 · 点击直达对应评测
+  </p>
+</div>
+
+<style>
+  .sim-hw-card {
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 300ms ease,
+      border-color 240ms ease;
+    will-change: transform;
+  }
+
+  .sim-slot-1 {
+    transform: translateX(-50%) translateY(0px) rotate(-3.5deg);
+  }
+  .sim-slot-2 {
+    transform: translateX(-50%) translateY(104px) rotate(1.6deg);
+  }
+  .sim-slot-3 {
+    transform: translateX(-50%) translateY(208px) rotate(-1.4deg);
+  }
+
+  /* Fan out cleanly on hover */
+  .sim-stack:hover .sim-slot-1 {
+    transform: translateX(-58%) translateY(-10px) rotate(-7deg);
+  }
+  .sim-stack:hover .sim-slot-2 {
+    transform: translateX(-43%) translateY(108px) rotate(4deg);
+  }
+  .sim-stack:hover .sim-slot-3 {
+    transform: translateX(-55%) translateY(220px) rotate(-3deg);
+  }
+
+  /* Bring hovered individual card slightly closer */
+  .sim-stack .sim-hw-card:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  @media (max-width: 640px) {
+    .sim-slot-2 {
+      transform: translateX(-50%) translateY(96px) rotate(1.5deg);
+    }
+    .sim-slot-3 {
+      transform: translateX(-50%) translateY(192px) rotate(-1.3deg);
+    }
+    .sim-stack:hover .sim-slot-1 {
+      transform: translateX(-54%) translateY(-6px) rotate(-5.5deg);
+    }
+    .sim-stack:hover .sim-slot-2 {
+      transform: translateX(-46%) translateY(100px) rotate(2.8deg);
+    }
+    .sim-stack:hover .sim-slot-3 {
+      transform: translateX(-52%) translateY(204px) rotate(-2.4deg);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-jump-card]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.jumpCard;
+      if (!id) return;
+      const target = document.getElementById(`card-${id}`);
+      if (!target) return;
+
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Briefly pulse highlight on the clicked brand card
+      document.querySelectorAll<HTMLElement>('[data-card-id]').forEach((el) => {
+        el.classList.remove('is-highlighted', 'is-dimmed');
+      });
+      target.classList.add('is-highlighted');
+      window.setTimeout(() => {
+        target.classList.remove('is-highlighted');
+      }, 2200);
+    });
+  });
+</script>
