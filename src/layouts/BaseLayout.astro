@@ -72,6 +72,16 @@ const faqSchema = {
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    <!-- Google tag (gtag.js / GTM) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-WSZM864M"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+    </script>
+
     <!-- Early Theme Init (prevents FOUC in dark mode) -->
     <script is:inline>
       (function () {
